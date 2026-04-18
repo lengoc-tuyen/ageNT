@@ -1,0 +1,25 @@
+# Node modules
+node_modules/
+
+# Python virtual environment
+.venv/
+
+# Env files
+.env
+backend/.env
+frontend/.env
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+
+# Temporary uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Frontend build info
+*.tsbuildinfo
+.DS_Store
