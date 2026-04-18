@@ -1,4 +1,8 @@
 import { FormEvent, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
 import { useGemini } from "../../hooks/useGemini";
 import { useChatStore } from "../../store/chatStore";
 
@@ -75,13 +79,18 @@ export default function ChatPanel() {
         {messages.map((message) => (
           <div
             key={message.id}
-            className={`rounded-lg p-3 text-sm ${
+            className={`rounded-lg p-4 text-sm max-w-full overflow-hidden prose prose-sm ${
               message.role === "assistant"
                 ? "bg-cyan-50 text-cyan-950"
                 : "bg-slate-100 text-slate-900"
             }`}
           >
-            {message.content}
+            <ReactMarkdown
+              remarkPlugins={[remarkMath]}
+              rehypePlugins={[rehypeKatex]}
+            >
+              {message.content}
+            </ReactMarkdown>
           </div>
         ))}
       </div>
